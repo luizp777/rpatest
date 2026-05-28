@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentação Técnica - Nexum RPA</title>
+    <style>
+        :root {
+            --primary-color: #0056b3;
+            --secondary-color: #f4f7f6;
+            --text-color: #333;
+            --border-color: #e0e0e0;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--secondary-color);
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+        header {
+            background-color: var(--primary-color);
+            color: #fff;
+            padding: 1.5rem 2rem;
+            text-align: left;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 1.8rem;
+        }
+        nav {
+            width: 250px;
+            background: #fff;
+            height: 100vh;
+            position: fixed;
+            border-right: 1px solid var(--border-color);
+            overflow-y: auto;
+        }
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        nav ul li {
+            border-bottom: 1px solid var(--border-color);
+        }
+        nav ul li a {
+            display: block;
+            padding: 15px 20px;
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+        nav ul li a:hover {
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+        }
+        main {
+            margin-left: 250px;
+            padding: 2rem 3rem;
+            max-width: 900px;
+            width: 100%;
+        }
+        section {
+            background: #fff;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        h2 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 0.5rem;
+            margin-top: 0;
+        }
+        h3 {
+            color: #444;
+            margin-top: 1.5rem;
+        }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-family: Consolas, monospace;
+            color: #d63384;
+        }
+        pre {
+            background-color: #2b2b2b;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-family: Consolas, monospace;
+        }
+        .class-doc {
+            margin-bottom: 2rem;
+            border-left: 4px solid var(--primary-color);
+            padding-left: 15px;
+        }
+        .tag {
+            display: inline-block;
+            background: #e9ecef;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            margin-right: 5px;
+            color: #495057;
+        }
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #777;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <header>
+            <h1>Nexum RPA</h1>
+        </header>
+        <ul>
+            <li><a href="#visao-geral">Visão Geral</a></li>
+            <li><a href="#tecnologias">Tecnologias Utilizadas</a></li>
+            <li><a href="#pre-requisitos">Pré-requisitos</a></li>
+            <li><a href="#execucao">Como Executar</a></li>
+            <li><a href="#classes">Documentação das Classes</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section id="visao-geral">
+            <h2>Visão Geral do Projeto</h2>
+            <p>O <strong>Nexum RPA Challenge</strong> é uma automação desenvolvida em Java para coletar os três menores preços de produtos específicos em sites de comércio eletrónico (Mercado Livre e Casas Bahia).</p>
+            <p>O robô lê uma lista de produtos a partir de um ficheiro Excel (<code>produtos.xlsx</code>), utiliza o Selenium WebDriver para efetuar a extração de dados (Web Scraping) de forma furtiva, guarda os resultados no mesmo ficheiro Excel e regista o histórico de execução numa base de dados MySQL através do Spring Data JPA.</p>
+        </section>
+
+        <section id="tecnologias">
+            <h2>Tecnologias e Padrões</h2>
+            <p>A arquitetura foi desenhada com base em princípios de <strong>Clean Code</strong> e <strong>S.O.L.I.D</strong>, garantindo alta coesão e baixo acoplamento.</p>
+            <div>
+                <span class="tag">Java 17</span>
+                <span class="tag">Spring Boot 3.x</span>
+                <span class="tag">Selenium WebDriver</span>
+                <span class="tag">Apache POI</span>
+                <span class="tag">MySQL & JPA</span>
+                <span class="tag">JUnit 5 & Mockito</span>
+            </div>
+            <ul>
+                <li><strong>Injeção de Dependências:</strong> Serviços e Scrapers geridos pelo contentor do Spring.</li>
+                <li><strong>Factory Pattern:</strong> Centralização da criação do navegador web.</li>
+                <li><strong>Estratégias Anti-Bot:</strong> Navegação simulada, remoção da flag de automação e rotação de <em>User-Agents</em>.</li>
+            </ul>
+        </section>
+
+        <section id="pre-requisitos">
+            <h2>Pré-requisitos</h2>
+            <ul>
+                <li>Java Development Kit (JDK) 17 instalado e configurado nas variáveis de ambiente.</li>
+                <li>Apache Maven (versão 3.8 ou superior).</li>
+                <li>Servidor MySQL a correr localmente na porta <code>3306</code>.</li>
+                <li>Navegador Google Chrome instalado no sistema operativo.</li>
+            </ul>
+        </section>
+
+        <section id="execucao">
+            <h2>Como Executar a Aplicação</h2>
+            <p><strong>1. Configuração da Base de Dados</strong></p>
+            <p>Crie um esquema vazio no MySQL. O Spring Boot criará a tabela <code>execution_log</code> automaticamente na primeira execução devido à configuração <code>ddl-auto=update</code>.</p>
+            
+            <p><strong>2. Ficheiro de Entrada</strong></p>
+            <p>Certifique-se de que o ficheiro <code>produtos.xlsx</code> se encontra na raiz do projeto e que os produtos a serem pesquisados estão listados na primeira coluna.</p>
+
+            <p><strong>3. Execução via Terminal</strong></p>
+            <pre><code>mvn clean spring-boot:run</code></pre>
+            <p>Acompanhe os registos (Logs) no terminal. Ao finalizar, os resultados estarão escritos no ficheiro Excel e na tabela da base de dados.</p>
+            
+            <p><strong>4. Execução dos Testes Unitários</strong></p>
+            <pre><code>mvn clean test</code></pre>
+        </section>
+
+        <section id="classes">
+            <h2>Documentação das Classes (API Interna)</h2>
+
+            <div class="class-doc">
+                <h3>RpaOrchestrator</h3>
+                <p><strong>Pacote:</strong> <code>com.nexum.rpatest</code></p>
+                <p>Orquestrador principal do processo de automação. Implementa <code>CommandLineRunner</code> e é executado automaticamente após a inicialização do contexto do Spring Boot. É responsável por gerir o fluxo completo: leitura do ficheiro de entrada, delegação da extração de dados aos scrapers, gravação dos resultados no ficheiro Excel e registo da execução na base de dados.</p>
+            </div>
+
+            <div class="class-doc">
+                <h3>ScraperService</h3>
+                <p><strong>Pacote:</strong> <code>com.nexum.rpatest.service</code></p>
+                <p>Serviço responsável por unificar e aplicar as regras de negócio sobre os dados extraídos. Atua como um intermediário que consolida os resultados do <em>Mercado Livre</em> e das <em>Casas Bahia</em>. Unifica numa única lista, ordena pelo menor preço e devolve os 3 primeiros resultados.</p>
+            </div>
+
+            <div class="class-doc">
+                <h3>MercadoLivreScraper</h3>
+                <p><strong>Pacote:</strong> <code>com.nexum.rpatest.service</code></p>
+                <p>Componente responsável pela extração de dados no site do Mercado Livre. Utiliza o Selenium para aceder a uma URL parametrizada que já traz os produtos ordenados por preço, otimizando o processo de pesquisa.</p>
+            </div>
+
+            <div class="class-doc">
+                <h3>CasasBahiaScraper</h3>
+                <p><strong>Pacote:</strong> <code>com.nexum.rpatest.service</code></p>
+                <p>Devido a mecanismos de proteção contra bots (WAF), este scraper implementa uma estratégia de <strong>navegação simulada</strong>: acede à página inicial, introduz o texto dinamicamente na barra de pesquisa e simula o evento da tecla ENTER antes de extrair os preços dos anúncios.</p>
+            </div>
+
+            <div class="class-doc">
+                <h3>ExcelService</h3>
+                <p><strong>Pacote:</strong> <code>com.nexum.rpatest.service</code></p>
+                <p>Serviço responsável pela manipulação (leitura e escrita) de ficheiros Excel (.xlsx) utilizando o Apache POI. Cria cabeçalhos dinamicamente e atualiza as células correspondentes ao produto com os detalhes das 3 melhores ofertas.</p>
+            </div>
+
+            <div class="class-doc">
+                <h3>WebDriverFactory</h3>
+                <p><strong>Pacote:</strong> <code>com.nexum.rpatest.util</code></p>
+                <p>Fábrica (Factory Pattern) que centraliza as configurações do Google Chrome para automação, aplicando táticas anti-deteção (modo Headless, ocultação da flag de automação, desativação de imagens para performance).</p>
+            </div>
+
+            <div class="class-doc">
+                <h3>UserAgentRotator</h3>
+                <p><strong>Pacote:</strong> <code>com.nexum.rpatest.util</code></p>
+                <p>Classe utilitária que fornece identificadores de navegador reais de forma aleatória. A rotação de <em>User-Agents</em> ajuda a mitigar bloqueios de firewalls (WAF) ao efetuar várias requisições consecutivas a e-commerces.</p>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2026 - Documentação elaborada para o Desafio Técnico Nexum RPA.</p>
+        </footer>
+    </main>
+
+</body>
+</html>
